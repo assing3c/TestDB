@@ -27,10 +27,10 @@ namespace School
 
         private void btnFind_Click(object sender, EventArgs e)
         {
-            GetData("where name like '%"+txtFind.Text+"%'");
+            GetData("where name like '%" + txtFind.Text + "%'");
         }
 
-        void GetData (string Condetion)
+        void GetData(string Condetion)
         {
             dgvStudents.DataSource = _clsdata.GetData("select * from students" + Condetion);
         }

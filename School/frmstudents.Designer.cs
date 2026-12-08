@@ -257,7 +257,7 @@
             dgvStudents.Location = new Point(418, 41);
             dgvStudents.Name = "dgvStudents";
             dgvStudents.RowTemplate.Height = 25;
-            dgvStudents.Size = new Size(449, 303);
+            dgvStudents.Size = new Size(472, 303);
             dgvStudents.TabIndex = 17;
             // 
             // radioButton2

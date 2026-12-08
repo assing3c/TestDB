@@ -21,7 +21,6 @@ namespace School
         private void GenerationCommand(string SelectCommand) 
         {
             _adapter = new SqlDataAdapter(SelectCommand,con);
-            con.Open();
             if (con.State != ConnectionState.Open)
                 con.Open();
             SqlCommandBuilder _builder = new SqlCommandBuilder(_adapter);
