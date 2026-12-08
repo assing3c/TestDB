@@ -27,12 +27,19 @@ namespace School
 
         private void btnFind_Click(object sender, EventArgs e)
         {
-            GetData("where name like '%" + txtFind.Text + "%'");
+            GetData("where Name like '%" + txtFind.Text + "%' or gender like '%"+txtFind.Text+"%'");
         }
-
+        
+        BindingSource bindingSource = new BindingSource();
         void GetData(string Condetion)
         {
-            dgvStudents.DataSource = _clsdata.GetData("select * from students" + Condetion);
+            bindingSource.DataSource = _clsdata.GetData("select * from students " + Condetion);
+
+        }
+
+        private void btnDelete_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }

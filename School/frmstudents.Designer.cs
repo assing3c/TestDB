@@ -30,7 +30,7 @@
         {
             panel2 = new Panel();
             btnSave = new Button();
-            button2 = new Button();
+            btnDelete = new Button();
             button1 = new Button();
             dateTimePicker1 = new DateTimePicker();
             label1 = new Label();
@@ -50,24 +50,26 @@
             btnRefresh = new Button();
             dgvStudents = new DataGridView();
             radioButton2 = new RadioButton();
+            pictureBox1 = new PictureBox();
             panel2.SuspendLayout();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dgvStudents).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
             // 
             // panel2
             // 
             panel2.Controls.Add(btnSave);
-            panel2.Controls.Add(button2);
+            panel2.Controls.Add(btnDelete);
             panel2.Controls.Add(button1);
             panel2.Location = new Point(0, 367);
             panel2.Name = "panel2";
-            panel2.Size = new Size(904, 82);
+            panel2.Size = new Size(987, 82);
             panel2.TabIndex = 1;
             // 
             // btnSave
             // 
-            btnSave.Location = new Point(697, 9);
+            btnSave.Location = new Point(761, 8);
             btnSave.Name = "btnSave";
             btnSave.Size = new Size(171, 62);
             btnSave.TabIndex = 2;
@@ -75,18 +77,18 @@
             btnSave.UseVisualStyleBackColor = true;
             btnSave.Click += btnSave_Click;
             // 
-            // button2
+            // btnDelete
             // 
-            button2.Location = new Point(395, 9);
-            button2.Name = "button2";
-            button2.Size = new Size(171, 62);
-            button2.TabIndex = 1;
-            button2.Text = "delete";
-            button2.UseVisualStyleBackColor = true;
+            btnDelete.Location = new Point(419, 9);
+            btnDelete.Name = "btnDelete";
+            btnDelete.Size = new Size(171, 62);
+            btnDelete.TabIndex = 1;
+            btnDelete.Text = "delete";
+            btnDelete.UseVisualStyleBackColor = true;
             // 
             // button1
             // 
-            button1.Location = new Point(110, 9);
+            button1.Location = new Point(50, 9);
             button1.Name = "button1";
             button1.Size = new Size(171, 62);
             button1.TabIndex = 0;
@@ -193,6 +195,7 @@
             // 
             // panel1
             // 
+            panel1.Controls.Add(pictureBox1);
             panel1.Controls.Add(btnFind);
             panel1.Controls.Add(txtFind);
             panel1.Controls.Add(lblSearch);
@@ -212,7 +215,7 @@
             panel1.Controls.Add(dateTimePicker1);
             panel1.Location = new Point(1, 0);
             panel1.Name = "panel1";
-            panel1.Size = new Size(906, 369);
+            panel1.Size = new Size(986, 369);
             panel1.TabIndex = 0;
             // 
             // btnFind
@@ -257,7 +260,7 @@
             dgvStudents.Location = new Point(418, 41);
             dgvStudents.Name = "dgvStudents";
             dgvStudents.RowTemplate.Height = 25;
-            dgvStudents.Size = new Size(472, 303);
+            dgvStudents.Size = new Size(558, 303);
             dgvStudents.TabIndex = 17;
             // 
             // radioButton2
@@ -271,11 +274,19 @@
             radioButton2.Text = "Anonymous";
             radioButton2.UseVisualStyleBackColor = true;
             // 
+            // pictureBox1
+            // 
+            pictureBox1.Location = new Point(51, 218);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(278, 126);
+            pictureBox1.TabIndex = 22;
+            pictureBox1.TabStop = false;
+            // 
             // frmstudents
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(903, 450);
+            ClientSize = new Size(989, 450);
             Controls.Add(panel2);
             Controls.Add(panel1);
             Name = "frmstudents";
@@ -285,13 +296,14 @@
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dgvStudents).EndInit();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
         private Panel panel2;
         private Button btnSave;
-        private Button button2;
+        private Button btnDelete;
         private Button button1;
         private DateTimePicker dateTimePicker1;
         private Label label1;
@@ -311,5 +323,6 @@
         private TextBox txtFind;
         private Label lblSearch;
         private Button btnRefresh;
+        private PictureBox pictureBox1;
     }
 }

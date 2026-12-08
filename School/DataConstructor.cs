@@ -24,9 +24,9 @@ namespace School
             if (con.State != ConnectionState.Open)
                 con.Open();
             SqlCommandBuilder _builder = new SqlCommandBuilder(_adapter);
-            _adapter.DeleteCommand = _builder.GetDeleteCommand();
-            _adapter.InsertCommand = _builder.GetInsertCommand();
-            _adapter.UpdateCommand = _builder.GetUpdateCommand();
+            _adapter.DeleteCommand = _builder.GetDeleteCommand(true);
+            _adapter.InsertCommand = _builder.GetInsertCommand(true);
+            _adapter.UpdateCommand = _builder.GetUpdateCommand(true);
         }
 
         public DataTable GetData(string SelectCommand)
