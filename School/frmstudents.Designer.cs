@@ -1,6 +1,6 @@
 ﻿namespace School
 {
-    partial class Form1
+    partial class frmstudents
     {
         /// <summary>
         ///  Required designer variable.
@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             panel2 = new Panel();
-            button3 = new Button();
+            btnSave = new Button();
             button2 = new Button();
             button1 = new Button();
             dateTimePicker1 = new DateTimePicker();
@@ -44,16 +44,20 @@
             comboBox1 = new ComboBox();
             textBox2 = new TextBox();
             panel1 = new Panel();
-            Student = new DataGridView();
+            btnFind = new Button();
+            txtFind = new TextBox();
+            lblSearch = new Label();
+            btnRefresh = new Button();
+            dgvStudents = new DataGridView();
             radioButton2 = new RadioButton();
             panel2.SuspendLayout();
             panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)Student).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvStudents).BeginInit();
             SuspendLayout();
             // 
             // panel2
             // 
-            panel2.Controls.Add(button3);
+            panel2.Controls.Add(btnSave);
             panel2.Controls.Add(button2);
             panel2.Controls.Add(button1);
             panel2.Location = new Point(0, 367);
@@ -61,14 +65,15 @@
             panel2.Size = new Size(904, 82);
             panel2.TabIndex = 1;
             // 
-            // button3
+            // btnSave
             // 
-            button3.Location = new Point(697, 9);
-            button3.Name = "button3";
-            button3.Size = new Size(171, 62);
-            button3.TabIndex = 2;
-            button3.Text = "save";
-            button3.UseVisualStyleBackColor = true;
+            btnSave.Location = new Point(697, 9);
+            btnSave.Name = "btnSave";
+            btnSave.Size = new Size(171, 62);
+            btnSave.TabIndex = 2;
+            btnSave.Text = "save";
+            btnSave.UseVisualStyleBackColor = true;
+            btnSave.Click += btnSave_Click;
             // 
             // button2
             // 
@@ -188,7 +193,11 @@
             // 
             // panel1
             // 
-            panel1.Controls.Add(Student);
+            panel1.Controls.Add(btnFind);
+            panel1.Controls.Add(txtFind);
+            panel1.Controls.Add(lblSearch);
+            panel1.Controls.Add(btnRefresh);
+            panel1.Controls.Add(dgvStudents);
             panel1.Controls.Add(radioButton2);
             panel1.Controls.Add(textBox2);
             panel1.Controls.Add(comboBox1);
@@ -206,14 +215,50 @@
             panel1.Size = new Size(906, 369);
             panel1.TabIndex = 0;
             // 
-            // Student
+            // btnFind
             // 
-            Student.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            Student.Location = new Point(418, 41);
-            Student.Name = "Student";
-            Student.RowTemplate.Height = 25;
-            Student.Size = new Size(449, 303);
-            Student.TabIndex = 17;
+            btnFind.Location = new Point(702, 8);
+            btnFind.Name = "btnFind";
+            btnFind.Size = new Size(75, 23);
+            btnFind.TabIndex = 21;
+            btnFind.Text = "Find";
+            btnFind.UseVisualStyleBackColor = true;
+            btnFind.Click += btnFind_Click;
+            // 
+            // txtFind
+            // 
+            txtFind.Location = new Point(437, 9);
+            txtFind.Name = "txtFind";
+            txtFind.Size = new Size(244, 23);
+            txtFind.TabIndex = 20;
+            // 
+            // lblSearch
+            // 
+            lblSearch.AutoSize = true;
+            lblSearch.Location = new Point(379, 12);
+            lblSearch.Name = "lblSearch";
+            lblSearch.Size = new Size(42, 15);
+            lblSearch.TabIndex = 19;
+            lblSearch.Text = "Search";
+            // 
+            // btnRefresh
+            // 
+            btnRefresh.Location = new Point(792, 8);
+            btnRefresh.Name = "btnRefresh";
+            btnRefresh.Size = new Size(98, 23);
+            btnRefresh.TabIndex = 18;
+            btnRefresh.Text = "Refresh Data";
+            btnRefresh.UseVisualStyleBackColor = true;
+            btnRefresh.Click += btnRefresh_Click;
+            // 
+            // dgvStudents
+            // 
+            dgvStudents.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dgvStudents.Location = new Point(418, 41);
+            dgvStudents.Name = "dgvStudents";
+            dgvStudents.RowTemplate.Height = 25;
+            dgvStudents.Size = new Size(449, 303);
+            dgvStudents.TabIndex = 17;
             // 
             // radioButton2
             // 
@@ -226,26 +271,26 @@
             radioButton2.Text = "Anonymous";
             radioButton2.UseVisualStyleBackColor = true;
             // 
-            // Form1
+            // frmstudents
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(903, 450);
             Controls.Add(panel2);
             Controls.Add(panel1);
-            Name = "Form1";
+            Name = "frmstudents";
             Text = "Form1";
-            Load += load_data;
+            Load += frmstudents_Load;
             panel2.ResumeLayout(false);
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)Student).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvStudents).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
         private Panel panel2;
-        private Button button3;
+        private Button btnSave;
         private Button button2;
         private Button button1;
         private DateTimePicker dateTimePicker1;
@@ -261,6 +306,10 @@
         private TextBox textBox2;
         private Panel panel1;
         private RadioButton radioButton2;
-        private DataGridView Student;
+        private DataGridView dgvStudents;
+        private Button btnFind;
+        private TextBox txtFind;
+        private Label lblSearch;
+        private Button btnRefresh;
     }
 }
