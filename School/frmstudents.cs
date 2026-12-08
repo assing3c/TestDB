@@ -12,7 +12,7 @@ namespace School
         DataConstructor _clsdata = new DataConstructor();
         private void frmstudents_Load(object sender, EventArgs e)
         {
-            dgvStudents.DataSource = _clsdata.GetData("select * from students");
+            GetData("");
         }
 
         private void btnSave_Click(object sender, EventArgs e)
@@ -22,18 +22,17 @@ namespace School
 
         private void btnRefresh_Click(object sender, EventArgs e)
         {
-            dgvStudents.DataSource = _clsdata.GetData("select from * students");
+            GetData("");
         }
 
         private void btnFind_Click(object sender, EventArgs e)
         {
-            dgvStudents.DataSource = _clsdata.GetData("select * from students where name like " +
-                                                      "'%"+txtFind.Text+"%'");
+            GetData("where name like '%"+txtFind.Text+"%'");
         }
 
         void GetData (string Condetion)
         {
-            dgvStudents.DataSource = _clsdata
+            dgvStudents.DataSource = _clsdata.GetData("select * from students" + Condetion);
         }
     }
 }
