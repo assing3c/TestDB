@@ -32,29 +32,29 @@
             btnSave = new Button();
             btnDelete = new Button();
             button1 = new Button();
-            dateTimePicker1 = new DateTimePicker();
+            dtpbirtdate = new DateTimePicker();
             label1 = new Label();
             label2 = new Label();
             label3 = new Label();
             label4 = new Label();
             label5 = new Label();
-            textBox1 = new TextBox();
+            txtName = new TextBox();
             Male = new RadioButton();
             radioButton1 = new RadioButton();
-            comboBox1 = new ComboBox();
-            textBox2 = new TextBox();
+            cbxCounty = new ComboBox();
+            txtID = new TextBox();
             panel1 = new Panel();
+            pictureBox1 = new PictureBox();
             btnFind = new Button();
             txtFind = new TextBox();
             lblSearch = new Label();
             btnRefresh = new Button();
             dgvStudents = new DataGridView();
             radioButton2 = new RadioButton();
-            pictureBox1 = new PictureBox();
             panel2.SuspendLayout();
             panel1.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvStudents).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dgvStudents).BeginInit();
             SuspendLayout();
             // 
             // panel2
@@ -85,6 +85,7 @@
             btnDelete.TabIndex = 1;
             btnDelete.Text = "delete";
             btnDelete.UseVisualStyleBackColor = true;
+            btnDelete.Click += btnDelete_Click;
             // 
             // button1
             // 
@@ -95,12 +96,12 @@
             button1.Text = "new";
             button1.UseVisualStyleBackColor = true;
             // 
-            // dateTimePicker1
+            // dtpbirtdate
             // 
-            dateTimePicker1.Location = new Point(142, 116);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(119, 23);
-            dateTimePicker1.TabIndex = 5;
+            dtpbirtdate.Location = new Point(142, 116);
+            dtpbirtdate.Name = "dtpbirtdate";
+            dtpbirtdate.Size = new Size(119, 23);
+            dtpbirtdate.TabIndex = 5;
             // 
             // label1
             // 
@@ -147,12 +148,12 @@
             label5.TabIndex = 10;
             label5.Text = "Country";
             // 
-            // textBox1
+            // txtName
             // 
-            textBox1.Location = new Point(142, 53);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(119, 23);
-            textBox1.TabIndex = 11;
+            txtName.Location = new Point(142, 53);
+            txtName.Name = "txtName";
+            txtName.Size = new Size(119, 23);
+            txtName.TabIndex = 11;
             // 
             // Male
             // 
@@ -176,22 +177,22 @@
             radioButton1.Text = "Female";
             radioButton1.UseVisualStyleBackColor = true;
             // 
-            // comboBox1
+            // cbxCounty
             // 
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Items.AddRange(new object[] { "Австралия", "Австрия", "Азербайджан", "Албания", "Алжир", "Ангола", "Андорра", "Антигуа и Барбуда", "Аргентина", "Армения", "Афганистан", "Багамы", "Бангладеш", "Барбадос", "Бахрейн", "Беларусь", "Белиз", "Бельгия", "Бенин", "Болгария", "Боливия", "Босния и Герцеговина", "Ботсвана", "Бразилия", "Бруней", "Буркина-Фасо", "Бурунди", "Бутан", "Вануата", "Ватикан", "Великобритания", "Венесуэла", "Восточный Тимор", "Вьетнам", "Габон", "Гаити", "Гайана", "Гамбия", "Гана", "Гватемала", "Гвинея", "Гвинея-Биасу", "Германия", "Гондурас", "Государство Палестина", "Гренада", "Греция", "Грузия", "Дания", "Джибути", "Доминика", "Доминиканская Респусблика", "Египет", "Замбия", "Зимбабве", "Израиль", "Индия", "Индонезия", "Иордания", "Ирак", "Иран", "Ирландия", "Исландия", "Испания", "Итали", "Йемен", "Кабо-Верде", "Казахстан", "Камбоджа", "Камерун", "Канада", "Катар", "Кения", "Кипр", "Киргизия", "Кирибати", "Китай", "Колумбия", "Коморы", "Конго", "Конго, Демократическая Республика", "КНДР" });
-            comboBox1.Location = new Point(142, 151);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(121, 23);
-            comboBox1.TabIndex = 14;
-            comboBox1.Text = "Египет";
+            cbxCounty.FormattingEnabled = true;
+            cbxCounty.Items.AddRange(new object[] { "Австралия", "Австрия", "Азербайджан", "Албания", "Алжир", "Ангола", "Андорра", "Антигуа и Барбуда", "Аргентина", "Армения", "Афганистан", "Багамы", "Бангладеш", "Барбадос", "Бахрейн", "Беларусь", "Белиз", "Бельгия", "Бенин", "Болгария", "Боливия", "Босния и Герцеговина", "Ботсвана", "Бразилия", "Бруней", "Буркина-Фасо", "Бурунди", "Бутан", "Вануата", "Ватикан", "Великобритания", "Венесуэла", "Восточный Тимор", "Вьетнам", "Габон", "Гаити", "Гайана", "Гамбия", "Гана", "Гватемала", "Гвинея", "Гвинея-Биасу", "Германия", "Гондурас", "Государство Палестина", "Гренада", "Греция", "Грузия", "Дания", "Джибути", "Доминика", "Доминиканская Респусблика", "Египет", "Замбия", "Зимбабве", "Израиль", "Индия", "Индонезия", "Иордания", "Ирак", "Иран", "Ирландия", "Исландия", "Испания", "Итали", "Йемен", "Кабо-Верде", "Казахстан", "Камбоджа", "Камерун", "Канада", "Катар", "Кения", "Кипр", "Киргизия", "Кирибати", "Китай", "Колумбия", "Коморы", "Конго", "Конго, Демократическая Республика", "КНДР" });
+            cbxCounty.Location = new Point(142, 151);
+            cbxCounty.Name = "cbxCounty";
+            cbxCounty.Size = new Size(121, 23);
+            cbxCounty.TabIndex = 14;
             // 
-            // textBox2
+            // txtID
             // 
-            textBox2.Location = new Point(142, 26);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(119, 23);
-            textBox2.TabIndex = 15;
+            txtID.Location = new Point(142, 26);
+            txtID.Name = "txtID";
+            txtID.ReadOnly = true;
+            txtID.Size = new Size(119, 23);
+            txtID.TabIndex = 15;
             // 
             // panel1
             // 
@@ -202,25 +203,33 @@
             panel1.Controls.Add(btnRefresh);
             panel1.Controls.Add(dgvStudents);
             panel1.Controls.Add(radioButton2);
-            panel1.Controls.Add(textBox2);
-            panel1.Controls.Add(comboBox1);
+            panel1.Controls.Add(txtID);
+            panel1.Controls.Add(cbxCounty);
             panel1.Controls.Add(radioButton1);
             panel1.Controls.Add(Male);
-            panel1.Controls.Add(textBox1);
+            panel1.Controls.Add(txtName);
             panel1.Controls.Add(label5);
             panel1.Controls.Add(label4);
             panel1.Controls.Add(label3);
             panel1.Controls.Add(label2);
             panel1.Controls.Add(label1);
-            panel1.Controls.Add(dateTimePicker1);
+            panel1.Controls.Add(dtpbirtdate);
             panel1.Location = new Point(1, 0);
             panel1.Name = "panel1";
             panel1.Size = new Size(986, 369);
             panel1.TabIndex = 0;
             // 
+            // pictureBox1
+            // 
+            pictureBox1.Location = new Point(51, 218);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(278, 126);
+            pictureBox1.TabIndex = 22;
+            pictureBox1.TabStop = false;
+            // 
             // btnFind
             // 
-            btnFind.Location = new Point(702, 8);
+            btnFind.Location = new Point(716, 9);
             btnFind.Name = "btnFind";
             btnFind.Size = new Size(75, 23);
             btnFind.TabIndex = 21;
@@ -230,7 +239,7 @@
             // 
             // txtFind
             // 
-            txtFind.Location = new Point(437, 9);
+            txtFind.Location = new Point(466, 10);
             txtFind.Name = "txtFind";
             txtFind.Size = new Size(244, 23);
             txtFind.TabIndex = 20;
@@ -238,7 +247,7 @@
             // lblSearch
             // 
             lblSearch.AutoSize = true;
-            lblSearch.Location = new Point(379, 12);
+            lblSearch.Location = new Point(418, 13);
             lblSearch.Name = "lblSearch";
             lblSearch.Size = new Size(42, 15);
             lblSearch.TabIndex = 19;
@@ -246,7 +255,7 @@
             // 
             // btnRefresh
             // 
-            btnRefresh.Location = new Point(792, 8);
+            btnRefresh.Location = new Point(878, 9);
             btnRefresh.Name = "btnRefresh";
             btnRefresh.Size = new Size(98, 23);
             btnRefresh.TabIndex = 18;
@@ -274,14 +283,6 @@
             radioButton2.Text = "Anonymous";
             radioButton2.UseVisualStyleBackColor = true;
             // 
-            // pictureBox1
-            // 
-            pictureBox1.Location = new Point(51, 218);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(278, 126);
-            pictureBox1.TabIndex = 22;
-            pictureBox1.TabStop = false;
-            // 
             // frmstudents
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -295,8 +296,8 @@
             panel2.ResumeLayout(false);
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvStudents).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dgvStudents).EndInit();
             ResumeLayout(false);
         }
 
@@ -305,17 +306,17 @@
         private Button btnSave;
         private Button btnDelete;
         private Button button1;
-        private DateTimePicker dateTimePicker1;
+        private DateTimePicker dtpbirtdate;
         private Label label1;
         private Label label2;
         private Label label3;
         private Label label4;
         private Label label5;
-        private TextBox textBox1;
+        private TextBox txtName;
         private RadioButton Male;
         private RadioButton radioButton1;
-        private ComboBox comboBox1;
-        private TextBox textBox2;
+        private ComboBox cbxCounty;
+        private TextBox txtID;
         private Panel panel1;
         private RadioButton radioButton2;
         private DataGridView dgvStudents;
